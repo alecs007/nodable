@@ -104,3 +104,42 @@ export {
   MAX_TABLE_VARIABLES,
   tabulateTree,
 } from './semantics/table'
+export {
+  type Arrow,
+  type Chain,
+  type Constant,
+  type Expression,
+  type Not,
+  type Path,
+  type Variable,
+  FALSE,
+  TRUE,
+  and,
+  expressionOf,
+  hasConstant,
+  iff,
+  implies,
+  isSame,
+  not,
+  or,
+  valueOfExpression,
+  variable,
+  variablesOfExpression,
+} from './transform/expression'
+export { type Law, type LawFamily, type LawId, LAWS, LAW_IDS } from './transform/laws'
+export {
+  type PrintedExpression,
+  BOTTOM,
+  TOP,
+  printExpression,
+  strictFormulaOf,
+} from './transform/print'
+export { type Derivation, type Step } from './transform/derivation'
+export {
+  type NormalForm,
+  type NormalFormLimits,
+  NORMAL_FORM_LIMITS,
+  normalForm,
+} from './transform/normal-forms'
+export { type SimplifyLimits, SIMPLIFY_LIMITS, costOf, simplify } from './transform/simplify'
+export { nodesOf, stepsFrom } from './transform/derivation'
