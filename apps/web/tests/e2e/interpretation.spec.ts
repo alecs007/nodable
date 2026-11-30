@@ -129,3 +129,67 @@ test('exports the truth table', async ({ page }) => {
 
   expect((await download).suggestedFilename()).toBe('lecture-4-table.csv')
 })
+
+test('simplifies a formula step by step and replaces it with the result', async ({ page }) => {
+  await interpret(page, '((¬(P ∨ Q)) ∨ ((¬P) ∧ Q))')
+  await page.getByRole('button', { name: 'Transformations' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Transformations' })
+
+  await expect(dialog.getByRole('tab', { name: 'Simplify' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+  await expect(dialog.locator('.result .formula')).toHaveText('¬P')
+  await expect(dialog.locator('.step')).toHaveCount(5)
+  await expect(dialog.locator('.step').nth(1)).toContainText('De Morgan')
+  await expect(dialog.locator('.step').nth(2)).toContainText('Distributivity')
+
+  await dialog.getByRole('button', { name: 'Replace formula' }).click()
+
+  await expect(dialog).toHaveCount(0)
+  await page.getByRole('button', { name: 'Edit formula' }).click()
+  await expect(page.getByRole('textbox', { name: 'Formula', exact: true })).toHaveValue('(¬P)')
+})
+
+test('saves a normal form as a new formula in the same folder', async ({ page }) => {
+  await interpret(page, '(p ↔ q)')
+  await page.getByRole('textbox', { name: 'Formula name' }).fill('Lecture 6')
+  await page.getByRole('button', { name: 'Transformations' }).click()
+  await page.getByRole('tab', { name: 'DNF' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Transformations' })
+
+  await expect(dialog.locator('.result .formula')).toHaveText('(¬p ∧ ¬q) ∨ (q ∧ p)')
+
+  await dialog.getByRole('button', { name: 'Save as new formula' }).click()
+
+  await expect(page.getByRole('textbox', { name: 'Formula name' })).toHaveValue('Lecture 6 · DNF')
+  await expect(page.getByRole('textbox', { name: 'Formula', exact: true })).toHaveValue(
+    '(((¬p) ∧ (¬q)) ∨ (q ∧ p))',
+  )
+})
+
+test('keeps a constant result out of the formula field', async ({ page }) => {
+  await interpret(page, '((P → Q) ∨ (Q → P))')
+  await page.getByRole('button', { name: 'Transformations' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Transformations' })
+
+  await expect(dialog.locator('.result .formula')).toHaveText('⊤')
+  await expect(dialog.getByText('Valid: equivalent to ⊤.')).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Replace formula' })).toBeDisabled()
+})
+
+test('writes the formula without redundant parentheses and in Polish notation', async ({
+  page,
+}) => {
+  await interpret(page, '((P ∧ Q) → (¬R))')
+  await page.getByRole('button', { name: 'Transformations' }).click()
+  await page.getByRole('tab', { name: 'No parentheses' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Transformations' })
+
+  await expect(dialog.getByText('P ∧ Q → ¬R', { exact: true })).toBeVisible()
+  await expect(dialog.getByText('→ ∧ P Q ¬ R', { exact: true })).toBeVisible()
+})

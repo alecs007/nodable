@@ -372,6 +372,7 @@
 
   .body {
     display: grid;
+    grid-auto-rows: max-content;
     gap: var(--space-3);
     align-content: start;
     min-block-size: 0;

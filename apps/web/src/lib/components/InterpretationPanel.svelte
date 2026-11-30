@@ -17,6 +17,7 @@
   import Icon from './Icon.svelte'
   import Modal from './Modal.svelte'
   import TruthMark from './TruthMark.svelte'
+  import TransformDialog from './TransformDialog.svelte'
   import TruthTableDialog from './TruthTableDialog.svelte'
   import TruthToggle from './TruthToggle.svelte'
 
@@ -31,6 +32,8 @@
     onreset: () => void
     onuse: (interpretation: Interpretation) => void
     onedit: () => void
+    onreplace: (formula: string) => void
+    onadd: (formula: string, label: string) => void
   }
 
   const {
@@ -44,9 +47,11 @@
     onreset,
     onuse,
     onedit,
+    onreplace,
+    onadd,
   }: Props = $props()
 
-  type Card = 'classification' | 'steps' | 'table'
+  type Card = 'classification' | 'steps' | 'table' | 'transform'
 
   type Witness = {
     readonly id: string
@@ -185,6 +190,18 @@
       <span class="full">{locale.t('table.open')}</span>
       <span class="short" aria-hidden="true">{locale.t('table.short')}</span>
     </button>
+    <button
+      type="button"
+      class="action"
+      aria-haspopup="dialog"
+      onclick={() => {
+        open = 'transform'
+      }}
+    >
+      <Icon name="transform" />
+      <span class="full">{locale.t('transform.title')}</span>
+      <span class="short" aria-hidden="true">{locale.t('transform.open')}</span>
+    </button>
     <button type="button" class="action" onclick={onedit}>
       <Icon name="edit" />
       <span class="full">{locale.t('interpret.edit')}</span>
@@ -258,6 +275,10 @@
     </Modal>
   {/if}
 
+  {#if open === 'transform'}
+    <TransformDialog {session} {onreplace} {onadd} onclose={close} />
+  {/if}
+
   {#if open === 'table'}
     <TruthTableDialog {session} {interpretation} {onuse} onclose={close} />
   {/if}
@@ -321,7 +342,7 @@
   .action {
     position: relative;
     display: inline-flex;
-    flex: 1 1 0;
+    flex: 1 1 auto;
     gap: var(--space-2);
     align-items: center;
     justify-content: center;
@@ -469,8 +490,16 @@
   @media (width <= 30rem) {
     .toolbar {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: var(--space-1);
+    }
+
+    .action {
+      grid-column: span 2;
+    }
+
+    .action:nth-last-child(-n + 2) {
+      grid-column: span 3;
     }
 
     .action {

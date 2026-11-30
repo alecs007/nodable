@@ -236,6 +236,15 @@
         onedit={() => {
           workspace.edit()
         }}
+        onreplace={(formula: string) => {
+          workspace.setInput(formula)
+        }}
+        onadd={(formula: string, label: string) => {
+          workspace.addFormulaWith(
+            formula,
+            session.name === '' ? label : `${session.name} · ${label}`,
+          )
+        }}
       />
     {:else}
       <HintBar

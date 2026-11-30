@@ -45,6 +45,7 @@ export type WorkspaceState = {
   setInput: (input: string) => void
   select: (id: SessionId) => void
   addFormula: (folderId?: FolderId) => void
+  addFormulaWith: (input: string, name: string) => void
   removeActive: () => void
   remove: (id: SessionId) => void
   rename: (name: string) => void
@@ -144,6 +145,19 @@ function createWorkspaceState(): WorkspaceState {
     },
     addFormula(folderId?: FolderId) {
       const created = createSession()
+
+      pinnedStep = undefined
+      view = 'build'
+      sessions = [...sessions, created]
+      activeId = created.id
+
+      if (folderId !== undefined) {
+        apply((workspace) => placeSession(workspace, created.id, folderId))
+      }
+    },
+    addFormulaWith(input: string, formulaName: string) {
+      const folderId = Object.hasOwn(placements, activeId) ? placements[activeId] : undefined
+      const created = createSession(normalizeFormula(input), formulaName)
 
       pinnedStep = undefined
       view = 'build'
