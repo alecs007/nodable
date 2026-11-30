@@ -196,6 +196,44 @@ with more than `MAX_TABLE_VARIABLES` (8) variables, has no table.
 
 Reads one value. Names that only exist on the object prototype, such as `constructor`, have none.
 
+### `transformSession(session: Session, transformation: Transformation): Derivation | undefined`
+
+```ts
+type Transformation = 'simplify' | 'negation' | 'disjunctive' | 'conjunctive'
+
+type Step = {
+  readonly law: LawId
+  readonly isReversed: boolean
+  readonly result: Expression
+  readonly focus: readonly number[]
+}
+
+type Derivation = {
+  readonly start: Expression
+  readonly steps: readonly Step[]
+  readonly result: Expression
+  readonly isComplete: boolean
+}
+```
+
+Rewrites a complete formula with the catalog of equivalences and returns every step. `law` names
+the law in `LAWS`, which holds its family, its letter in the catalog and its statement, and
+`isReversed` marks a law applied from right to left. `focus` is the path, in `result`, of the
+subformula the step changed. `isComplete` is false when a normal form grew past its limits or the
+simplification stopped searching. An unfinished formula has no derivation.
+
+An `Expression` keeps conjunctions and disjunctions as chains and allows the constants `⊤` and `⊥`.
+`printExpression(expression, focus?)` writes it with the precedence of the course and returns the
+range of `focus` in the text, `strictFormulaOf(expression)` writes it fully bracketed for the
+formula field, and `hasConstant(expression)` tells whether it holds `⊤` or `⊥`.
+`expressionOfSession(session)` returns the expression of a complete formula.
+
+### `relaxedFormulaOf(node: TreeNode): string` and `polishFormulaOf(node: TreeNode): string`
+
+Write a tree without the parentheses the precedence makes redundant, and in Polish notation. The
+relaxed text keeps the parentheses wherever `∧` and `∨` meet and around a left operand of the same
+level, so it reads back to the same tree.
+
 ### `formulaOf(node: TreeNode): string`
 
 Writes a node as a fully parenthesized formula with canonical spacing, for example

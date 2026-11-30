@@ -178,6 +178,38 @@ highlighted, and clicking a row loads it into the variables. It can be saved as 
 a CSV file or a Markdown table. Formulas with more than 8 variables have no table, since it would
 hold more than 256 rows.
 
+## Transformations
+
+The interpretation view offers four rewritings of a complete formula. Each one applies a single law
+of the catalog of equivalences per step, names it and states it, and highlights the subformula it
+changed. A law used from right to left is stated that way. Conjunctions and disjunctions are treated as chains, so the commutative and
+associative laws are used silently, as the course does when it writes `P ∧ Q ∧ ¬R`.
+
+| Tab            | Procedure                                                                           |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Simplify       | Applies the laws, in either direction, while the formula gets shorter               |
+| NNF            | Reduction laws for `↔`, then for `→`, then double negation and De Morgan, outermost |
+| DNF            | The NNF steps, then `F ∧ (G ∨ H) ~ (F ∧ G) ∨ (F ∧ H)`, then the simplifications     |
+| CNF            | The NNF steps, then `F ∨ (G ∧ H) ~ (F ∨ G) ∧ (F ∨ H)`, then the simplifications     |
+| No parentheses | The relaxed syntax and the Polish notation of the same formula                      |
+
+The simplifications that close the DNF and the CNF are idempotence, annihilation, the laws for true
+and false and absorption, applied until none is left. Simplification searches the rewrites of the
+catalog, including a law applied from right to left, such as factoring `(F ∧ G) ∨ (F ∧ H)` back into
+`F ∧ (G ∨ H)`, and keeps the shortest formula it reaches. It may take a step that makes the formula
+briefly longer when that opens a shorter one, as De Morgan does in `¬(P ∨ Q) ∨ (¬P ∧ Q)`, which ends
+at `¬P`. It does not duplicate subformulas, so it cannot always find the shortest equivalent formula.
+
+A valid formula can end at `⊤` and an unsatisfiable one at `⊥`. The formula field does not accept
+those constants, so such a result can be copied but not loaded back.
+
+The relaxed syntax follows the precedence of the course: `¬` first, then `∧` and `∨` together, then
+`→`, then `↔`, with a connective repeated on the right grouping to the right, so `p → q → r` is
+`(p → (q → r))`. Parentheses are kept wherever `∧` and `∨` meet, because the course gives them the
+same precedence and most readers do not, and around a left operand of the same level, so the
+relaxed text reads back to exactly the same tree. Polish notation writes each connective before its
+operands and needs no parentheses at all.
+
 ## Hints
 
 After every step the engine computes the set of tokens allowed next. The interface uses it to

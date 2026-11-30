@@ -27,6 +27,7 @@ The engine holds the course rules and nothing else.
 | `builder/`   | Apply the placement rules to each token and record every intermediate step       |
 | `validator/` | Produce diagnostics and the set of tokens allowed next                           |
 | `semantics/` | Evaluate a tree, classify it as valid or satisfiable and build its truth table   |
+| `transform/` | Rewrite a formula with the catalog of equivalences into simpler or normal forms  |
 | `model/`     | Types and helpers for nodes, slots and cursor position                           |
 
 ## packages/sdk

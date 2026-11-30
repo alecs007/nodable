@@ -32,6 +32,9 @@ Try it at [nodable-tree.vercel.app](https://nodable-tree.vercel.app).
   counter-model to try.
 - A truth table lists every interpretation with the value of every subformula, and exports to
   LaTeX, CSV or Markdown.
+- A finished formula can be simplified with the laws of the course, or brought to negation,
+  disjunctive or conjunctive normal form, step by step with the law used at each step.
+- The same formula can be written without redundant parentheses, or in Polish notation.
 - Several named formulas per workspace, searchable and sorted into folders, saved locally.
 - Export to SVG, PNG, LaTeX, plain text or JSON.
 - English and Romanian, light and dark.
@@ -67,6 +70,17 @@ In the interpretation view, Table lists every interpretation, starting with ever
 itself last. The row of the current interpretation is highlighted, and clicking a row loads it into
 the variables. The table exports to a LaTeX `tabular`, CSV or Markdown, from the table itself or
 from Transfer, for formulas with up to 8 variables.
+
+## Transformations
+
+![The simplification of a formula with the law used at each step](assets/screenshots/transform.png)
+
+In the interpretation view, Transform rewrites the formula with the equivalences of the course
+catalog. Simplify applies them for as long as they make the formula shorter, and NNF, DNF and CNF
+follow the procedures of the course: the reduction laws, then double negation and De Morgan, then
+distributivity and the simplifications. Every step names its law and highlights the part it
+changed, and the result can replace the formula or be saved as a new one. A last tab writes the
+formula without the parentheses the precedence makes redundant, and in Polish notation.
 
 ## Formulas and folders
 

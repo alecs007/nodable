@@ -30,6 +30,9 @@ First working version of Nodable.
   unsatisfiable, and the interpretation view offers a model and a counter-model to load.
 - **Truth table.** Every interpretation with the value of every distinct subformula, the current
   one highlighted and each row loadable into the variables, exported to LaTeX, CSV or Markdown.
+- **Transformations.** Step-by-step simplification with the catalog of equivalences, the negation,
+  disjunctive and conjunctive normal forms by the procedures of the course, the relaxed syntax and
+  the Polish notation, each step naming its law.
 - **Workspace.** Several named formulas in a searchable list, sorted into colored folders by
   dragging or through a menu, where each formula can be renamed, duplicated, moved or deleted.
 - **Work area.** The tree is fitted to the window and can be panned and zoomed with the pointer or
