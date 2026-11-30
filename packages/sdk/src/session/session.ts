@@ -2,6 +2,9 @@ import {
   type Analysis,
   type BuildStep,
   type Classification,
+  type Derivation,
+  type Expression,
+  type NormalForm,
   type Cursor,
   type Diagnostic,
   type Evaluation,
@@ -14,8 +17,11 @@ import {
   analyzeFormula,
   classifyTree,
   evaluateTree,
+  expressionOf,
   isComplete,
+  normalForm,
   normalizeFormula,
+  simplify,
   tabulateTree,
   variablesOf,
 } from '@nodable/engine'
@@ -160,4 +166,25 @@ export function classifySession(session: Session): Classification | undefined {
 
 export function tabulateSession(session: Session): TruthTable | undefined {
   return tabulateTree(session.analysis.tree)
+}
+
+export type Transformation = 'simplify' | NormalForm
+
+export function expressionOfSession(session: Session): Expression | undefined {
+  return session.analysis.isComplete ? expressionOf(session.analysis.tree) : undefined
+}
+
+export function transformSession(
+  session: Session,
+  transformation: Transformation,
+): Derivation | undefined {
+  const expression = expressionOfSession(session)
+
+  if (expression === undefined) {
+    return undefined
+  }
+
+  return transformation === 'simplify'
+    ? simplify(expression)
+    : normalForm(expression, transformation)
 }

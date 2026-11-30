@@ -24,6 +24,14 @@ export {
   type TreeNode,
   type TruthTable,
   type TruthTableRow,
+  type Derivation,
+  type Expression,
+  type Law,
+  type LawFamily,
+  type LawId,
+  type NormalForm,
+  type PrintedExpression,
+  type Step,
   type TruthValue,
   type UnaryNode,
   CLOSE_PAREN,
@@ -34,6 +42,12 @@ export {
   IMPLICATION,
   MAX_CLASSIFIED_VARIABLES,
   MAX_TABLE_VARIABLES,
+  BOTTOM,
+  LAWS,
+  TOP,
+  hasConstant,
+  printExpression,
+  strictFormulaOf,
   NEGATION,
   OPEN_PAREN,
   ROOT_ID,
@@ -70,6 +84,9 @@ export {
   restoreSession,
   setInterpretation,
   tabulateSession,
+  type Transformation,
+  expressionOfSession,
+  transformSession,
   updateInput,
 } from './session/session'
 export { type FormulaVariant, type VariantKind, pendingVariants } from './session/variants'
@@ -94,7 +111,7 @@ export {
   fileStem,
 } from './export/export-session'
 export { GROUP_LABEL, SLOT_LABEL, nodeLabel } from './export/labels'
-export { formulaOf } from './export/to-formula'
+export { formulaOf, polishFormulaOf, relaxedFormulaOf } from './export/to-formula'
 export { latexFormulaOf, toLatex } from './export/to-latex'
 export {
   type TableLetters,
