@@ -138,15 +138,23 @@
 {#snippet copyButton(id: string, text: string)}
   <button
     type="button"
-    class="chip"
+    class="copy"
     class:done={copied.has(id)}
+    title={locale.t(copied.has(id) ? 'transform.copied' : 'transform.copy')}
+    aria-label={locale.t(copied.has(id) ? 'transform.copied' : 'transform.copy')}
     onclick={() => {
       void copy(id, text)
     }}
   >
     <Icon name={copied.has(id) ? 'check' : 'copy'} />
-    {locale.t(copied.has(id) ? 'transform.copied' : 'transform.copy')}
   </button>
+{/snippet}
+
+{#snippet shown(text: string, id: string)}
+  <div class="shown">
+    <code class="formula big">{text}</code>
+    {@render copyButton(id, text)}
+  </div>
 {/snippet}
 
 <Modal title={locale.t('transform.title')} isWide isTall {onclose}>
@@ -170,13 +178,11 @@
     {#if tab === 'relaxed'}
       <section class="block">
         <h3 class="label">{locale.t('transform.relaxedlabel')}</h3>
-        <code class="formula big">{relaxedFormulaOf(tree)}</code>
-        <div class="actions">{@render copyButton('relaxed', relaxedFormulaOf(tree))}</div>
+        {@render shown(relaxedFormulaOf(tree), 'relaxed')}
       </section>
       <section class="block">
         <h3 class="label">{locale.t('transform.polish')}</h3>
-        <code class="formula big">{polishFormulaOf(tree)}</code>
-        <div class="actions">{@render copyButton('polish', polishFormulaOf(tree))}</div>
+        {@render shown(polishFormulaOf(tree), 'polish')}
       </section>
     {:else if derivation !== undefined}
       {@const note = noteOf(derivation, tab)}
@@ -184,7 +190,7 @@
       {@const isLoadable = derivation.steps.length > 0 && !hasConstant(derivation.result)}
       <section class="block result">
         <h3 class="label">{locale.t('transform.result')}</h3>
-        <code class="formula big">{printExpression(derivation.result).text}</code>
+        {@render shown(printExpression(derivation.result).text, 'result')}
         {#if note !== undefined}
           <p class="note">{locale.t(note)}</p>
         {/if}
@@ -213,7 +219,6 @@
           >
             <Icon name="add" />{locale.t('transform.add')}
           </button>
-          {@render copyButton('result', printExpression(derivation.result).text)}
         </div>
       </section>
 
@@ -320,8 +325,44 @@
   }
 
   .formula.big {
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .shown {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .copy {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition:
+      background var(--duration-short) var(--ease),
+      color var(--duration-short) var(--ease);
+  }
+
+  .copy.done {
+    color: var(--color-true);
+  }
+
+  @media (hover: hover) {
+    .copy:hover {
+      background: var(--color-surface-raised);
+      color: var(--color-text);
+    }
   }
 
   mark {
@@ -346,34 +387,32 @@
 
   .chip {
     display: inline-flex;
-    gap: var(--space-1);
+    gap: 0.25rem;
     align-items: center;
-    block-size: 2.125rem;
-    padding-inline: var(--space-2) var(--space-3);
+    block-size: 1.75rem;
+    padding-inline: var(--space-2);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    background: var(--color-surface-raised);
-    color: var(--color-text);
+    background: transparent;
+    color: var(--color-text-muted);
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
     transition:
       border-color var(--duration-short) var(--ease),
-      background var(--duration-short) var(--ease),
+      color var(--duration-short) var(--ease),
       opacity var(--duration-short) var(--ease);
   }
 
-  .chip.primary {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-accent-contrast);
+  .chip :global(.icon) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
   }
 
-  .chip.done {
-    border-color: var(--color-true);
-    background: var(--color-true-soft);
-    color: var(--color-true);
+  .chip.primary {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    color: var(--color-accent);
   }
 
   .chip:disabled {
@@ -382,8 +421,9 @@
   }
 
   @media (hover: hover) {
-    .chip:hover:not(:disabled, .primary) {
+    .chip:hover:not(:disabled) {
       border-color: var(--color-accent);
+      color: var(--color-accent);
     }
   }
 
