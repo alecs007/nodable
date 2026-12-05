@@ -325,9 +325,9 @@
   }
 
   .formula.big {
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .shown {
