@@ -249,3 +249,26 @@ test('creates a formula inside a folder from the list', async ({ page }) => {
   await expect(page.locator('.folder .toggle')).toContainText('Lecture 4 1')
   await expect(page.locator('.folder .toggle')).toHaveAttribute('aria-expanded', 'false')
 })
+
+test('keeps diacritics typed straight into a new folder and a renamed formula', async ({
+  page,
+}) => {
+  await page.getByRole('textbox', { name: 'Formula', exact: true }).fill('(p ∧ q)')
+  await createFormula(page)
+  await page.getByRole('button', { name: /^Formulas/ }).click()
+  await page.getByRole('button', { name: 'New folder' }).click()
+  await page.keyboard.type('Logică computațională')
+  await page.keyboard.press('Enter')
+
+  await expect(page.locator('.folder-name')).toHaveText('Logică computațională')
+
+  await page
+    .getByRole('button', { name: /^Actions for Untitled/ })
+    .first()
+    .click()
+  await page.getByRole('button', { name: 'Rename' }).click()
+  await page.keyboard.type('Exercițiu ăâîșț')
+  await page.keyboard.press('Enter')
+
+  await expect(page.locator('.item .name').first()).toHaveText('Exercițiu ăâîșț')
+})

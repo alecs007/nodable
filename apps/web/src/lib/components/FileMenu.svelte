@@ -593,4 +593,11 @@
       font-size: 0.75rem;
     }
   }
+
+  @media (width <= 22rem) {
+    .options.formula,
+    .options.table {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

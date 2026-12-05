@@ -174,5 +174,6 @@
   "law.annihilation": "Anihilare",
   "law.negation": "Negație",
   "law.doublenegation": "Negație dublă",
-  "law.demorgan": "De Morgan"
+  "law.demorgan": "De Morgan",
+  "class.short": "Clasificare"
 }

@@ -155,13 +155,15 @@
         type="button"
         class="action classify"
         aria-haspopup="dialog"
+        aria-label={locale.t('class.label')}
         title={locale.t(NAME_KEYS[classification.kind])}
         onclick={() => {
           open = 'classification'
         }}
       >
         <Icon name="examples" />
-        <span>{locale.t('class.label')}</span>
+        <span class="wide">{locale.t('class.label')}</span>
+        <span class="narrow" aria-hidden="true">{locale.t('class.short')}</span>
       </button>
     {/if}
     {#if compound.length > 0}
@@ -487,7 +489,19 @@
     font-weight: 600;
   }
 
+  .narrow {
+    display: none;
+  }
+
   @media (width <= 30rem) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: inline;
+    }
+
     .toolbar {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -512,6 +526,23 @@
     .variables {
       gap: var(--space-1);
       padding: var(--space-1);
+    }
+  }
+
+  @media (width <= 22rem) {
+    .toolbar {
+      gap: 3px;
+    }
+
+    .action {
+      gap: 3px;
+      padding-inline: var(--space-1);
+      font-size: 0.6875rem;
+    }
+
+    .action :global(.icon) {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
     }
   }
 </style>

@@ -148,6 +148,10 @@
     }
 
     const frame = requestAnimationFrame(() => {
+      if (document.activeElement instanceof HTMLInputElement) {
+        return
+      }
+
       field.focus({ preventScroll: true })
     })
 
@@ -937,7 +941,8 @@
             data-drop={folder.id}
             style:--folder="var(--folder-{folder.color})"
             animate:shift={{ duration }}
-            transition:slide={{ duration }}
+            in:slide={{ duration: renamingId === folder.id ? 0 : duration }}
+            out:slide={{ duration }}
           >
             <div class="line head">
               {#if renamingId === folder.id}
@@ -1346,6 +1351,11 @@
     -webkit-user-select: none;
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .tree input {
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   .swatches {

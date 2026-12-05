@@ -438,4 +438,18 @@
     font-family: var(--font-mono);
     font-size: 0.8125rem;
   }
+
+  @media (width <= 30rem) {
+    .tabs {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      border-radius: var(--radius-3);
+    }
+
+    .tab {
+      block-size: 2rem;
+      padding-inline: var(--space-2);
+      font-size: 0.8125rem;
+    }
+  }
 </style>

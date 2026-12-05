@@ -174,5 +174,6 @@
   "law.annihilation": "Annihilation",
   "law.negation": "Negation",
   "law.doublenegation": "Double negation",
-  "law.demorgan": "De Morgan"
+  "law.demorgan": "De Morgan",
+  "class.short": "Classify"
 }
